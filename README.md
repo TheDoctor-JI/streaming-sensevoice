@@ -16,10 +16,11 @@ $ python main.py
 
 The umbrella launcher's `start_server.sh` entry point applies the existing YAML
 GPU selection and two-machine UUID override before choosing an interpreter.
-`asr_runtime.py` inspects the actual visible GPU's compute capability. Ada and
-older GPUs keep `streaming_asr_env`; Blackwell uses a separate environment.
+The two-machine dashboard selects the isolated ASR interpreter only when it
+applies the validated `eez170_auxiliary_blackwell` profile to ASR. Default
+launches keep the activated `streaming_asr_env` interpreter.
 
-Create that environment once, on the host running ASR:
+Create the isolated environment once on `eez170`:
 
 ```bash
 bash setup_blackwell_environment.sh
